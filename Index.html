@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Bus Ticketing</title>
+<style>
+body{font-family:Arial;background:#111;color:white;padding:20px}
+.card{background:#222;padding:15px;border-radius:10px;margin:10px 0}
+button{background:#ff6600;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer}
+input,select{padding:8px;margin:5px;width:90%;border-radius:5px}
+</style>
+</head>
+<body>
+<h1>🚌 Bus Ticketing & Payment System</h1>
+{% for bus in buses %}
+<div class="card">
+  <h3>{{ bus.from }} → {{ bus.to }}</h3>
+  <p>Time: {{ bus.time }} | Price: ₹{{ bus.price }} | Seats Left: {{ bus.seats }}</p>
+  <form action="/book/{{ bus.id }}" method="POST">
+    <input name="name" placeholder="Your Name" required>
+    <input name="phone" placeholder="Phone Number" required>
+    <input type="number" name="seats" value="1" min="1" max="5" required>
+    <select name="payment" required>
+      <option value="UPI">UPI</option>
+      <option value="Card">Card</option>
+      <option value="NetBanking">NetBanking</option>
+    </select>
+    <button type="submit">Book & Pay Securely</button>
+  </form>
+</div>
+{% endfor %}
+</body>
+</html>
